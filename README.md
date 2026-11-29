@@ -8,6 +8,8 @@ Shared [ESPHome](https://esphome.io) packages for my devices. Each device keeps 
 |---|---|
 | `common/base.yaml` | Shared by every node: logger (level selectable from Home Assistant), encrypted OTA, fallback AP + captive portal, web server v3, diagnostics (status, Wi-Fi dBm/%, IP, uptime, reset reason), restart / safe-mode buttons |
 | `common/ble-proxy-bk72xx.yaml` | *Optional.* Passive Bluetooth proxy for BK72xx chips with BLE 5.x (BK7231N / CB2S…), ESPHome ≥ 2026.8: forwards advertisements (BTHome, ATC thermometers, beacons), no GATT connections |
+| `common/ble-proxy-esp32.yaml` | *Optional.* **Active** Bluetooth proxy for ESP32 chips (ESP32, -C3, -C6, -S3; esp-idf): advertisements **and** GATT connections (3 slots by default, services cached) — for integrations that connect to devices (EcoFlow ha-ef-ble, Nuki, Tesla BLE…) |
+| `devices/m5-nanoc6.yaml` | M5Stack NanoC6 (ESP32-C6): blue LED as status LED, WS2812 RGB LED (powered through GPIO19), button on GPIO9; Thread radio disabled |
 | `devices/lspa8-cb2s.yaml` | Tuya LSPA8 smart plug (board A8TYV1.3, CB2S / BK7231N): relay, button, status LED, BL0937 power metering, over-current cut-off, power-on state selector |
 | `examples/` | Local device files to copy into ESPHome Builder |
 | `tests/` | CI configs with dummy secrets |
@@ -38,6 +40,8 @@ wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password
 ```
+
+For an M5Stack NanoC6 used as an active Bluetooth proxy, start from `examples/m5-nanoc6-btproxy.yaml` (tag `nanoc6-v1.0.0`, files `common/base.yaml`, `devices/m5-nanoc6.yaml`, `common/ble-proxy-esp32.yaml`). First flash over USB-C, then OTA.
 
 ### Rules
 

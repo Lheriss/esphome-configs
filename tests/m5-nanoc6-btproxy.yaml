@@ -1,0 +1,17 @@
+# Configuration de test (CI) : M5Stack NanoC6 + proxy Bluetooth actif
+substitutions:
+  device_name: test-nanoc6-btproxy
+  friendly_name: TestNanoC6BTProxy
+
+packages:
+  base: !include ../common/base.yaml
+  nanoc6: !include ../devices/m5-nanoc6.yaml
+  ble: !include ../common/ble-proxy-esp32.yaml
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password

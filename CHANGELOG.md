@@ -1,5 +1,14 @@
 # Changelog
 
+## nanoc6-v1.0.0 — 2026-11-29
+
+First release of the `nanoc6` device type.
+
+- New optional package `common/ble-proxy-esp32.yaml`: **active** Bluetooth proxy for ESP32 chips (GATT connections relayed, `connection_slots` 3 by default, `cache_services`), default ESPHome scan parameters for a Wi-Fi proxy (320 ms / 30 ms, active scan).
+- New `devices/m5-nanoc6.yaml`: M5Stack NanoC6 (ESP32-C6, 4 MB, esp-idf, OpenThread disabled), blue LED (GPIO7) as status LED, WS2812 RGB LED on GPIO20 powered through GPIO19, button on GPIO9 (strapping pin).
+- New `examples/m5-nanoc6-btproxy.yaml` and CI config `tests/m5-nanoc6-btproxy.yaml`.
+- `common/base.yaml` unchanged.
+
 ## lspa8-v1.1.0 — 2026-10-20
 
 - New optional package `common/ble-proxy-bk72xx.yaml`: **passive** Bluetooth proxy for BK72xx chips with a BLE 5.x stack (BK7231N / CB2S…), ESPHome ≥ 2026.8. Advertisement forwarding only (no GATT connections); scan runs only while Home Assistant is connected; scan window 30 ms every 320 ms to leave the single CPU core and radio to Wi-Fi. Add it to `files:` on the devices that should act as proxies.

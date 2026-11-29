@@ -1,0 +1,71 @@
+# =============================================================================
+# devices/m5-nanoc6.yaml — M5Stack NanoC6 (ESP32-C6, 4 Mo de flash)
+# -----------------------------------------------------------------------------
+# À utiliser AVEC common/base.yaml (et en général common/ble-proxy-esp32.yaml).
+#
+# Brochage (https://docs.m5stack.com/en/core/M5NanoC6) :
+#   GPIO7  : LED bleue -> LED de statut
+#   GPIO20 : LED RGB WS2812, alimentée par GPIO19 (interrupteur de charge)
+#   GPIO9  : bouton (broche de démarrage : maintenu au branchement = mode
+#            téléchargement)
+#   GPIO3  : émetteur IR (non utilisé)
+# Premier flashage : par USB-C (ESPHome Web / esphome run), ensuite en OTA.
+# =============================================================================
+
+substitutions:
+  rgb_led_name: LED RGB
+
+esphome:
+  project:
+    name: lheriss.m5-nanoc6
+    version: "1.0.0"
+
+esp32:
+  board: esp32-c6-devkitm-1
+  variant: esp32c6
+  flash_size: 4MB
+  framework:
+    type: esp-idf
+    sdkconfig_options:
+      CONFIG_OPENTHREAD_ENABLED: n   # radio 802.15.4 inutilisée : Wi-Fi + BLE seulement
+
+# LED bleue : éteinte en temps normal, clignote en cas de problème
+# (Wi-Fi perdu, Home Assistant déconnecté, erreur d'un composant)
+status_led:
+  pin: GPIO7
+
+power_supply:
+  - id: rgb_power
+    pin: GPIO19
+    enable_time: 5ms      # interrupteur de charge AW35122 : ~0,5 ms d'après sa fiche
+    keep_on_time: 10ms
+
+light:
+  - platform: esp32_rmt_led_strip
+    name: ${rgb_led_name}
+    id: rgb_led
+    icon: mdi:led-on
+    pin: GPIO20
+    num_leds: 1
+    chipset: ws2812
+    channel_colors: GRB
+    power_supply: rgb_power
+    restore_mode: ALWAYS_OFF
+    default_transition_length: 150ms
+    entity_category: config
+
+binary_sensor:
+  - platform: gpio
+    name: Bouton
+    id: bouton
+    icon: mdi:gesture-tap-button
+    entity_category: diagnostic
+    pin:
+      number: GPIO9
+      inverted: true
+      mode:
+        input: true
+        pullup: true
+      ignore_strapping_warning: true   # bouton prévu sur la broche de démarrage par M5Stack
+    filters:
+      - delayed_off: 10ms

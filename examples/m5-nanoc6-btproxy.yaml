@@ -1,0 +1,34 @@
+# Exemple de fichier local pour un M5Stack NanoC6 en proxy Bluetooth actif,
+# à copier dans /config/esphome/ (ESPHome Builder de Home Assistant) et à adapter.
+
+substitutions:
+  device_name: proxy-ble-chaufferie   # nom réseau (mDNS), en minuscules avec tirets
+  friendly_name: ProxyBLEChaufferie   # préfixe des entités dans Home Assistant
+  # Facultatif : surcharger les valeurs par défaut des packages
+  # ble_connection_slots: "3"
+
+packages:
+  nanoc6:
+    url: https://github.com/Lheriss/esphome-configs
+    ref: nanoc6-v1.0.0                # version figée : changer ici pour mettre à jour
+    files:
+      - common/base.yaml
+      - devices/m5-nanoc6.yaml
+      - common/ble-proxy-esp32.yaml
+    refresh: 1d
+
+# Secrets : toujours dans le fichier local (interdits dans un package distant)
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  # IP fixe facultative (sinon réservation DHCP dans UniFi) :
+  # manual_ip:
+  #   static_ip: 172.28.8.xxx
+  #   gateway: 172.28.8.1
+  #   subnet: 255.255.255.0
+  #   dns1: 172.28.8.2
+  #   dns2: 1.1.1.1

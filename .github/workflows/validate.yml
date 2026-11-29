@@ -14,6 +14,7 @@ jobs:
         config:
           - tests/lspa8-cb2s.yaml
           - tests/lspa8-cb2s-ble.yaml
+          - tests/m5-nanoc6-btproxy.yaml
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

@@ -1,0 +1,33 @@
+# =============================================================================
+# common/ble-proxy-esp32.yaml — proxy Bluetooth ACTIF pour puces ESP32
+# -----------------------------------------------------------------------------
+# OPTIONNEL : à ajouter à la liste files: des appareils ESP32 concernés
+# (ESP32, -C3, -C6, -S3 ; framework esp-idf).
+#
+# Contrairement au proxy BK72xx (annonces seulement), celui-ci relaie aussi les
+# connexions GATT : Home Assistant peut lire / écrire des caractéristiques à
+# travers lui (EcoFlow ha-ef-ble, Nuki, Tesla BLE, Sonicare…).
+#
+#  - ble_connection_slots connexions actives simultanées ; un appareil connecté
+#    en permanence (ex. station EcoFlow) en occupe une en continu ;
+#  - le scan n'est relayé que lorsque Home Assistant est connecté (géré par
+#    bluetooth_proxy sur ESP32) ;
+#  - Wi-Fi et BLE partagent la radio : garder le scan par défaut sur une
+#    liaison Wi-Fi.
+# =============================================================================
+
+substitutions:
+  ble_connection_slots: "3"     # 3 = valeur par défaut ESPHome, limite conseillée
+  ble_scan_interval: 320ms      # valeurs par défaut ESPHome pour un proxy en Wi-Fi
+  ble_scan_window: 30ms
+
+esp32_ble_tracker:
+  scan_parameters:
+    interval: ${ble_scan_interval}
+    window: ${ble_scan_window}
+    active: true                # demandes de scan actives (noms, données étendues)
+
+bluetooth_proxy:
+  active: true                  # connexions GATT relayées
+  connection_slots: ${ble_connection_slots}
+  cache_services: true          # services GATT gardés en flash : reconnexions plus rapides
